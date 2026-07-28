@@ -17,8 +17,6 @@ public class BinaryTreeLevelOrderTraversal {
     }
 
     public static List<List<Integer>> levelOrder(TreeNode root) {
-
-
         if(root == null){
             return new ArrayList<>();
         }
