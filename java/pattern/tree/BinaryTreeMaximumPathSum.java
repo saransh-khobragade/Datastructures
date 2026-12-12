@@ -13,10 +13,19 @@ public class BinaryTreeMaximumPathSum {
     }
 
     public static int maxPathSum(TreeNode root) {
+        maxPathSumUtil(root);
+        return max;
+    }
+
+    public static int maxPathSumUtil(TreeNode root) {
         if(root == null){
             return 0;
         }
-        max = Math.max(max, root.val + maxPathSum(root.left) + maxPathSum(root.right));
-        return max;
+        int leftMax = Math.max(0,maxPathSumUtil(root.left));
+        int rightMax = Math.max(0,maxPathSumUtil(root.right));
+
+        max = Math.max(max, root.val + leftMax + rightMax);
+
+        return root.val + Math.max(leftMax , rightMax);
     }
 }
